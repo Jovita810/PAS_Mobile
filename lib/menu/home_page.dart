@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jovita_pas_mobile/controller/list_makanan_controller.dart';
-//import 'package:jovita_pas_mobile/controller/team_controller.dart';
-import 'package:jovita_pas_mobile/menu/menu_drawer.dart';
+import 'package:jovita_pas_mobile/pages/transaksi_pembelian_page.dart';
 
 class HomePage extends StatelessWidget {
   final controller = Get.put(ListMakananController());
@@ -12,7 +11,7 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       body: Container(
         margin: EdgeInsets.all(10),
-        height: 180,
+        height: 190,
         child: Obx(
             () => ListView.builder(
             scrollDirection: Axis.horizontal,
@@ -21,31 +20,43 @@ class HomePage extends StatelessWidget {
               final makanan = controller.listMakanan[index];
                 return SizedBox( 
                   width: 140,
-                  child: Card( 
-                    child: Padding( 
+                  child: Card(
+                    child: InkWell(
+                    onTap: () {
+                      Get.to(
+                        () => TransaksiPembelianPage(),
+                        arguments: makanan,
+                      );
+                    },
+                    child: Padding(
                       padding: EdgeInsets.all(8),
-                      child: Column( 
+                      child: Column(
                         children: [
-                          Image.network( 
+                          Image.network(
                             makanan.gambarMakanan,
                             height: 100,
                             width: 120,
-                            //fit: BoxFit.cover,
-                            fit: BoxFit.contain,
+                            fit: BoxFit.cover,
                           ),
-                          SizedBox(height: 8), 
                           Text(
                             makanan.namaMakanan,
-                            textAlign: TextAlign.center, 
+                            textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 16, 
+                              fontSize: 16,
                               fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            "Rp${makanan.hargaMakanan}",
+                            style: TextStyle(
+                              fontSize: 14,
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
+                ),
               );
             },
           ),

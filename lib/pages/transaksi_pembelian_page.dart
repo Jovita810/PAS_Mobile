@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:jovita_pas_mobile/components/custom_button.dart';
 import 'package:jovita_pas_mobile/components/custom_textfield.dart';
 import 'package:jovita_pas_mobile/models/makanan_model.dart';
@@ -13,7 +12,10 @@ class TransaksiPembelianPage extends StatelessWidget {
     TextEditingController jumlahMakanan = TextEditingController();
 
     final makanan = Get.arguments as MakananModel;
-    final controller = Get.put(TransaksiPembelianController());
+    
+    final controller = Get.put(
+      TransaksiPembelianController(makanan: makanan),
+    );
     
     return Scaffold(
       appBar: AppBar(
@@ -39,105 +41,80 @@ class TransaksiPembelianPage extends StatelessWidget {
               makanan.gambarMakanan,
               width: 300,
               height: 200,
+              fit: BoxFit.cover,
+            ),
+            
+            SizedBox(height: 7),
+
+            Text(
+              makanan.deskripsiMakanan
             ),
 
-            Text(makanan.deskripsiMakanan),
+            SizedBox(height: 12),
 
-            SizedBox(height: 10),
-            Obx(
-              () => Text(
-                controller.hasilSubtotal.toString(),
-                style: const TextStyle(fontSize: 30),
+            Text(
+              "Harga: Rp${makanan.hargaMakanan}",
+              style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
               ),
             ),
 
+            SizedBox(height: 3),
+
+            Obx(
+                () => Text(
+                  "Subtotal: Rp${controller.hasilSubtotal.value}",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
+                ),
+            ),
+
+            SizedBox(height: 3),
+            
+            Obx(
+              () => Text(
+                "PPN: Rp${controller.hasilPPN.value}",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+
+            SizedBox(height: 3),
+
+            Obx(
+              () => Text(
+                "Total: Rp${controller.hasilTotal.value}",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            SizedBox(height: 15),
+
+            CustomTextfield(txtController: jumlahMakanan, myHint: "Input jumlah makanan"),
             
             SizedBox(height: 10),
-            Obx(
-              () => Text(
-                controller.hasilPPN.toString(),
-                style: const TextStyle(fontSize: 30),
-              ),
-            ),
-
-            SizedBox(height: 10),
-            Obx(
-              () => Text(
-                controller.hasilTotal.toString(),
-                style: const TextStyle(fontSize: 30),
-              ),
-            ),
-            SizedBox(height: 10),
-
-           CustomTextfield(txtController: jumlahMakanan, myHint: "Input jumlah makanan"),
-
-              // Text(
-              //   //makanan.namaMakanan,
-              //   "Subtotal: " + subtotal
-              //   style: TextStyle(
-              //     fontSize: 24,
-              //     fontWeight: FontWeight.bold,
-              //   ),
-              // );
-
-              // Text(
-              //   //makanan.namaMakanan,
-              //   "PPN: " + ppn
-              //   style: TextStyle(
-              //     fontSize: 24,
-              //     fontWeight: FontWeight.bold,
-              //   ),
-              // );
-
-              // Text(
-              //   //makanan.namaMakanan,
-              //   "Total bayar: " + total
-              //   style: TextStyle(
-              //     fontSize: 24,
-              //     fontWeight: FontWeight.bold,
-              //   ),
-              // );
-
-              Text(
-                "Subtotal",
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              Text(
-                "PPN",
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              Text(
-                "Total bayar",
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
 
             CustomButton(
               myButtonText: "Bayar",
               onTap: () {
-                // final jumlah = controller.jumlah.text;
-                // final subtotal = makanan.hargaMakanan*jumlah;
-                // final ppn = subtotal*0.05;
-                // final total = subtotal+ppn;
+                final jumlah = int.tryParse(jumlahMakanan.text);
 
-                // int jumlah = controller.jumlah.text;
-                // String subtotal = makanan.hargaMakanan*jumlah;
-                // String ppn = subtotal*0.05f;
-                // String total = subtotal+ppn;
+                  if (jumlah == null || jumlah <= 0) {
+                    Get.snackbar(
+                      "Error",
+                      "Masukkan jumlah makanan yang valid",
+                    );
+                    return;
+                  }
 
-                //const
-                
-                //makanan.hargaMakanan,
+                  controller.hitung(jumlah);
               },
             ),
         ],

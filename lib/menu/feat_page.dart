@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:jovita_pas_mobile/controller/list_makanan_controller.dart';
 import 'package:jovita_pas_mobile/controller/team_controller.dart';
-import 'package:jovita_pas_mobile/menu/menu_drawer.dart';
 
-class HomePage extends StatelessWidget {
-  //final controller = Get.put(ListMakananController());
+class FeatPage extends StatelessWidget {
   final controller = Get.put(TeamController());
 
   @override
@@ -13,9 +10,17 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       body: Container(
         margin: EdgeInsets.all(10),
-        height: 180,
+        height: 198,
         child: Obx(
-            () => ListView.builder(
+            () {
+
+              if (controller.isLoading.value) {
+              return Center(
+                child: CircularProgressIndicator(),
+              );
+            }
+
+            return ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: controller.listTeam.length,
             itemBuilder: (context, index){
@@ -31,10 +36,8 @@ class HomePage extends StatelessWidget {
                             team.strBadge,
                             height: 100,
                             width: 120,
-                            //fit: BoxFit.cover,
                             fit: BoxFit.contain,
                           ),
-                          SizedBox(height: 8), 
                           Text(
                             team.strTeam,
                             textAlign: TextAlign.center, 
@@ -48,17 +51,17 @@ class HomePage extends StatelessWidget {
                             team.strStadium,
                             textAlign: TextAlign.center, 
                             style: TextStyle(
-                              fontSize: 16, 
-                              fontWeight: FontWeight.bold,
+                              fontSize: 12.6, 
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-              );
-            },
-          ),
+                );
+              },
+            );
+          },
         ),
       ),
     );

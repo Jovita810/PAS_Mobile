@@ -4,6 +4,7 @@ import 'package:jovita_pas_mobile/models/team_model.dart';
 
 class TeamController extends GetxController {
   var listTeam = <TeamModel>[].obs;
+  var isLoading = true.obs;
 
   @override
   void onInit() {
@@ -11,10 +12,11 @@ class TeamController extends GetxController {
     loadData();
   }
 
-  void loadData() async {
+  Future<void> loadData() async {
+    isLoading.value = true;
     try {
       final url = Uri.parse(
-        "https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English_Premier_League",
+        "https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English%20Premier%20League",
       );
 
       final response = await http.get(url);
@@ -26,6 +28,8 @@ class TeamController extends GetxController {
       }
     } catch (e) {
       print("Error: $e");
+    } finally {
+      isLoading.value = false;
     }
   }
 }

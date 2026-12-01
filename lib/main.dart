@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:jovita_pas_mobile/routes.dart';
-import 'package:jovita_pas_mobile/pages/login_page.dart';
 import 'package:get/get.dart';
 
 void main() {

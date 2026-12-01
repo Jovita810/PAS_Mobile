@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -6,48 +5,17 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const backgroundColor = Colors.white;
-    const textColor = Colors.black;
-    const secondaryColor = Colors.black54;
-    const cardColor = Color(0xFFF0F0F0);
-
     return Scaffold(
-      backgroundColor: backgroundColor,
-      body: SafeArea(
-        child: Column(
+      backgroundColor: Colors.white,
+        body: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20,
-                vertical: 12,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  const Icon(
-                    Icons.share,
-                    color: textColor,
-                    size: 28,
-                  ),
-                  const SizedBox(width: 30),
-                  const Icon(
-                    Icons.settings,
-                    color: textColor,
-                    size: 28,
-                  ),
-                ],
-              ),
-            ),
 
             const SizedBox(height: 40),
 
-            const CircleAvatar(
+            CircleAvatar(
               radius: 65,
-              backgroundColor: Color(0xFFEEEEEE),
-              child: Icon(
-                Icons.pets,
-                size: 65,
-                color: textColor,
+              backgroundImage: NetworkImage(
+                "https://i.pinimg.com/736x/b5/ce/fb/b5cefb615c19aa09b96ee81932868654.jpg",
               ),
             ),
 
@@ -55,8 +23,8 @@ class ProfilePage extends StatelessWidget {
 
             const Text(
               "Jovita Theodora Atmajaya",
+              textAlign: TextAlign.center,
               style: TextStyle(
-                color: textColor,
                 fontSize: 36,
                 fontWeight: FontWeight.bold,
               ),
@@ -69,14 +37,12 @@ class ProfilePage extends StatelessWidget {
               children: [
                 Icon(
                   Icons.circle,
-                  color: secondaryColor,
                   size: 18,
                 ),
                 SizedBox(width: 6),
                 Text(
                   "jovitatheodora",
                   style: TextStyle(
-                    color: secondaryColor,
                     fontSize: 16,
                   ),
                 ),
@@ -88,17 +54,15 @@ class ProfilePage extends StatelessWidget {
             const Text(
               "0 pengikut · 1 mengikuti",
               style: TextStyle(
-                color: textColor,
                 fontSize: 16,
               ),
             ),
 
-            const SizedBox(height: 35),
+            const SizedBox(height: 25),
 
             const Text(
               "Biodata",
               style: TextStyle(
-                color: textColor,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -107,7 +71,6 @@ class ProfilePage extends StatelessWidget {
             const Text(
               "Kelas / No.Absen: 11 PPLG 1 / 16",
               style: TextStyle(
-                color: textColor,
                 fontSize: 16,
               ),
             ),
@@ -115,15 +78,11 @@ class ProfilePage extends StatelessWidget {
             const Text(
               "Deskripsi: Siswa kelas 11 PPLG 1 absen 16",
               style: TextStyle(
-                color: textColor,
                 fontSize: 16,
               ),
             ),
-
-            const SizedBox(height: 15),
           ],
         ),
-      ),
     );
   }
 }

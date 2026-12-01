@@ -15,7 +15,7 @@ class MenuDrawer extends StatelessWidget {
         children: [
           DrawerHeader(
             decoration: BoxDecoration(
-              color: Colors.blue,
+              color: const Color.fromARGB(255, 112, 159, 198),
             ),
             child: Text(
               'Menu',
@@ -34,8 +34,8 @@ class MenuDrawer extends StatelessWidget {
             },
           ),
           ListTile(
-            leading: Icon(Icons.history),
-            title: Text('History'),
+            leading: Icon(Icons.sports_soccer),
+            title: Text('Feat'),
             onTap: () {
               controller.changePage(1);
               Navigator.pop(context);

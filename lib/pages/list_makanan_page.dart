@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jovita_pas_mobile/controller/list_makanan_controller.dart';
-import 'package:jovita_pas_mobile/pages/transaksi_pembelian_page.dart';
 import 'package:jovita_pas_mobile/routes.dart';
 
 class ListMakananPage extends StatelessWidget {
