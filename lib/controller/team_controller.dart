@@ -12,6 +12,7 @@ class TeamController extends GetxController {
     loadData();
   }
 
+
   Future<void> loadData() async {
     isLoading.value = true;
     try {
@@ -22,7 +23,9 @@ class TeamController extends GetxController {
       final response = await http.get(url);
 
       if (response.statusCode == 200) {
-        listTeam.value = teamListFromJson(response.body);
+        //listTeam.value = teamListFromJson(response.body);
+        final hasil = premierLeagueModelFromJson(response.body);
+        listTeam.value = hasil.teams;
       } else {
         print("Gagal mengambil data: ${response.statusCode}");
       }

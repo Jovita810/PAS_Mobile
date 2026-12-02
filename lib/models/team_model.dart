@@ -2,13 +2,13 @@
 //     final premierLeagueModel = premierLeagueModelFromJson(jsonString);
 import 'dart:convert';
 
-List<TeamModel> teamListFromJson(String str) =>
-    (json.decode(str)['teams'] as List)
-        .map((item) => TeamModel.fromJson(item))
-        .toList();
+// List<TeamModel> teamListFromJson(String str) =>
+//     (json.decode(str)['teams'] as List)
+//         .map((item) => TeamModel.fromJson(item))
+//         .toList();
 
-String teamListToJson(List<TeamModel> data) =>
-    json.encode(data.map((item) => item.toJson()).toList());
+// String teamListToJson(List<TeamModel> data) =>
+//     json.encode(data.map((item) => item.toJson()).toList());
 
 PremierLeagueModel premierLeagueModelFromJson(String str) =>
     PremierLeagueModel.fromJson(json.decode(str));

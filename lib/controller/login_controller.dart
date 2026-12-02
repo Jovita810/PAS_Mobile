@@ -1,8 +1,8 @@
 import 'package:jovita_pas_mobile/models/login_model.dart';
-import 'package:jovita_pas_mobile/pages/main_menu_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:jovita_pas_mobile/routes.dart';
 
 class LoginController extends GetxController{
 
@@ -34,7 +34,7 @@ class LoginController extends GetxController{
           
           if(loginModel.value?.status == true){
             Get.snackbar("berhasil", loginModel.value!.message.toString());
-            Get.off(() => MainMenuPage());
+            Get.offAllNamed(Routes.main_menu);
           }else{
             Get.snackbar("gagal", loginModel.value!.message.toString());
           }

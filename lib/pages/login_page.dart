@@ -41,6 +41,7 @@ class LoginPage extends StatelessWidget {
               CustomTextfield(
                 txtController: controller.txtPassword,
                 myHint: "Masukkan password",
+                obscureText: true,
               ),
 
               SizedBox(height: 12),

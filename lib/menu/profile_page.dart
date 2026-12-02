@@ -30,55 +30,63 @@ class ProfilePage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 12),
-
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.circle,
-                  size: 18,
-                ),
-                SizedBox(width: 6),
-                Text(
-                  "jovitatheodora",
-                  style: TextStyle(
-                    fontSize: 16,
-                  ),
-                ),
-              ],
-            ),
+            // const Row(
+            //   mainAxisAlignment: MainAxisAlignment.center,
+            //   children: [
+            //     Icon(
+            //       Icons.circle,
+            //       size: 18,
+            //     ),
+            //     SizedBox(width: 6),
+            //     Text(
+            //       "jovitatheodora",
+            //       style: TextStyle(
+            //         fontSize: 16,
+            //       ),
+            //     ),
+            //   ],
+            // ),
 
             const SizedBox(height: 15),
 
-            const Text(
-              "0 pengikut · 1 mengikuti",
-              style: TextStyle(
-                fontSize: 16,
-              ),
-            ),
+            // const Text(
+            //   "0 pengikut · 1 mengikuti",
+            //   style: TextStyle(
+            //     fontSize: 16,
+            //   ),
+            // ),
 
-            const SizedBox(height: 25),
+                        // ADDED: Biodata Card
+            Card(
+              margin: EdgeInsets.all(20),
+              child: Padding(
+                padding: EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Biodata",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
 
-            const Text(
-              "Biodata",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+                    SizedBox(height: 15),
 
-            const Text(
-              "Kelas / No.Absen: 11 PPLG 1 / 16",
-              style: TextStyle(
-                fontSize: 16,
-              ),
-            ),
+                    Text(
+                      "Kelas / No.Absen: 11 PPLG 1 / 16",
+                      style: TextStyle(fontSize: 16),
+                    ),
 
-            const Text(
-              "Deskripsi: Siswa kelas 11 PPLG 1 absen 16",
-              style: TextStyle(
-                fontSize: 16,
+                    SizedBox(height: 10),
+
+                    Text(
+                      "Deskripsi: Siswa kelas 11 PPLG 1 absen 16",
+                      style: TextStyle(fontSize: 16),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

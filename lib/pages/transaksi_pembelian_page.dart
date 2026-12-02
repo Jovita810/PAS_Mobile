@@ -21,7 +21,9 @@ class TransaksiPembelianPage extends StatelessWidget {
       appBar: AppBar(
         title: Text("Transaksi Pembelian Makanan"),
       ),
-      body: Card(
+
+    body: SingleChildScrollView(
+      child: Card(
         child: Padding(
           padding: EdgeInsets.all(10),
           child: Column(
@@ -119,6 +121,7 @@ class TransaksiPembelianPage extends StatelessWidget {
             ),
         ],
       )
+    ),
     ),
     ),
     );
