@@ -8,62 +8,59 @@ class FeatPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        margin: EdgeInsets.all(10),
-        height: 198,
-        child: Obx(
-            () {
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return Center(child: CircularProgressIndicator());
+        }
 
-              if (controller.isLoading.value) {
-              return Center(
-                child: CircularProgressIndicator(),
-              );
-            }
+        return ListView.builder(
+          padding: EdgeInsets.all(10),
+          itemCount: controller.listTeam.length,
+          itemBuilder: (context, index) {
+            final team = controller.listTeam[index];
+            return Card(
+              margin: EdgeInsets.only(bottom: 10),
+              child: Padding(
+                padding: EdgeInsets.all(8),
+                child: Row(
+                  children: [
+                    Image.network(
+                      team.strBadge,
+                      height: 100,
+                      width: 120,
+                      fit: BoxFit.contain,
+                    ),
 
-            return ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: controller.listTeam.length,
-            itemBuilder: (context, index){
-              final team = controller.listTeam[index];
-                return SizedBox( 
-                  width: 140,
-                  child: Card( 
-                    child: Padding( 
-                      padding: EdgeInsets.all(8),
-                      child: Column( 
+                    SizedBox(width: 12),
+
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Image.network( 
-                            team.strBadge,
-                            height: 100,
-                            width: 120,
-                            fit: BoxFit.contain,
-                          ),
                           Text(
                             team.strTeam,
-                            textAlign: TextAlign.center, 
+                            textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 16, 
+                              fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
 
                           Text(
                             team.strStadium,
-                            textAlign: TextAlign.center, 
-                            style: TextStyle(
-                              fontSize: 12.6, 
-                            ),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontSize: 12.6),
                           ),
                         ],
                       ),
                     ),
-                  ),
-                );
-              },
+                  ],
+                ),
+              ),
             );
           },
-        ),
-      ),
+        );
+      }),
     );
   }
 }

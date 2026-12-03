@@ -9,57 +9,56 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        margin: EdgeInsets.all(10),
-        height: 190,
-        child: Obx(
-            () => ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: controller.listMakanan.length,
-            itemBuilder: (context, index){
-              final makanan = controller.listMakanan[index];
-                return SizedBox( 
-                  width: 140,
-                  child: Card(
-                    child: InkWell(
-                    onTap: () {
-                      Get.to(
-                        () => TransaksiPembelianPage(),
-                        arguments: makanan,
-                      );
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.all(8),
-                      child: Column(
-                        children: [
-                          Image.network(
-                            makanan.gambarMakanan,
-                            height: 100,
-                            width: 120,
-                            fit: BoxFit.cover,
-                          ),
-                          Text(
-                            makanan.namaMakanan,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            "Rp${makanan.hargaMakanan}",
-                            style: TextStyle(
-                              fontSize: 14,
-                            ),
-                          ),
-                        ],
+      body: Obx(
+        () => ListView.builder(
+          padding: EdgeInsets.all(10),
+          itemCount: controller.listMakanan.length,
+          itemBuilder: (context, index) {
+            final makanan = controller.listMakanan[index];
+            return Card(
+              margin: EdgeInsets.only(bottom: 10),
+              child: InkWell(
+                onTap: () {
+                  Get.to(() => TransaksiPembelianPage(), arguments: makanan);
+                },
+                child: Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Row(
+                    children: [
+                      Image.network(
+                        makanan.gambarMakanan,
+                        height: 100,
+                        width: 120,
+                        fit: BoxFit.cover,
                       ),
-                    ),
+
+                      SizedBox(width: 12),
+
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              makanan.namaMakanan,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              "Rp${makanan.hargaMakanan}",
+                              style: TextStyle(fontSize: 14),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         ),
       ),
     );
